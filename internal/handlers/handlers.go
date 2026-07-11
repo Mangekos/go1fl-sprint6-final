@@ -17,6 +17,11 @@ func GetIndexHTML(w http.ResponseWriter, r *http.Request) {
 
 func HandleUpload(w http.ResponseWriter, r *http.Request) {
 
+	if r.Method != http.MethodPost {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
 	if err := r.ParseMultipartForm(10 << 20); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
